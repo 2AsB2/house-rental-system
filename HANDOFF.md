@@ -19,9 +19,7 @@ Stack: Next.js 16.4 (cacheComponents), Drizzle + libSQL (local `data/rental.db`,
 - Tests: 48 passing (`npm test`).
 
 ## Open / next
-1. Push `redesign-v5` and merge to `main` (goes live on Vercel) once Bluu says go.
-2. House detail page (`/houses/[slug]`) still uses the old navy style; restyle to match v7.
-2. Real photos and real contact details from the family (see `docs/real-info-needed.md`).
+1. Real photos of the 6 houses and real contact details (phone, Facebook page, Messenger username) from the family. See `docs/real-info-needed.md`. Then swap the Unsplash stand-ins in `siteConfig.photos` and upload house photos in the dashboard.
 
 ## Rules
 - Never show `fullAddress` on the public site.
