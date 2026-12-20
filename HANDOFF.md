@@ -8,7 +8,7 @@ Live: https://5a-rentals.vercel.app (deploys from usad-labs/house-rental-system 
 Stack: Next.js 16.4 (cacheComponents), Drizzle + libSQL (local `data/rental.db`, Turso online), Vitest. Setup: README.md.
 
 ## Current state
-- Branch `redesign-v5`: home page rebuilt from the approved mockup `docs/design/redesign-v7.html`, then tuned with Bluu (approved 2026-12-20): each section has its own look (photo+card viewing, text+photo mosaic room, lighter houses band, gold numbers band, jeep-route nearby list, paper FAQ, framed closing band with 3 viewing steps, footer with giant wordmark).
+- LIVE on `main` since 2026-12-20 (commit 5111315): home page rebuilt from the approved mockup `docs/design/redesign-v7.html`, then tuned with Bluu (approved 2026-12-20): each section has its own look (photo+card viewing, text+photo mosaic room, lighter houses band, gold numbers band, jeep-route nearby list, paper FAQ, framed closing band with 3 viewing steps, footer with giant wordmark).
 - House map: parking between House 3 and 4, with the gate on the walkway in front of the parking.
 - Home page code: `src/app/(site)/page.tsx`, styles `src/app/(site)/site.css` (all scoped under `.v7`), client parts `src/components/home-client.tsx`.
 - House order on the row comes from `siteConfig.row` in `src/config/site.ts` (never from the private address field).
@@ -19,7 +19,7 @@ Stack: Next.js 16.4 (cacheComponents), Drizzle + libSQL (local `data/rental.db`,
 ## Open / next
 1. Push `redesign-v5` and merge to `main` (goes live on Vercel) once Bluu says go.
 2. House detail page (`/houses/[slug]`) still uses the old navy style; restyle to match v7.
-3. Real photos and real contact details from the family (see `docs/real-info-needed.md`).
+2. Real photos and real contact details from the family (see `docs/real-info-needed.md`).
 
 ## Rules
 - Never show `fullAddress` on the public site.
