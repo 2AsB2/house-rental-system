@@ -1,62 +1,80 @@
-/** Shared pieces of the public website (mockup v22). */
+/** Shared pieces of the public website (redesign v7). Styles: src/app/(site)/site.css */
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
+import { Arrow } from "@/components/home-client";
+import { messengerUrl, siteConfig } from "@/config/site";
 import { publicStatus, type HouseStatus } from "@/lib/status";
 
-export function CheckIcon() {
+const { location, photos } = siteConfig;
+
+export function MessageButton({ label = "Message us", tone = "" }: { label?: string; tone?: string }) {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="10" fill="#EDEDCE" />
-      <path d="M6 10.5l2.6 2.6L14.2 7" fill="none" stroke="#296374" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <a className={`cta ${tone}`} href={messengerUrl()} target="_blank" rel="noopener noreferrer">
+      {label}
+      <i>
+        <Arrow />
+      </i>
+    </a>
   );
 }
 
-function Plaque({ small }: { small?: boolean }) {
-  return <span className={`plaque plaque--light${small ? " plaque--sm" : ""}`}>{siteConfig.logoText}</span>;
-}
-
-const brandWord = siteConfig.businessName.replace(siteConfig.logoText, "").trim();
-
-/** House page header: back link + brand. */
-export function BackNav() {
+/** Header for pages other than the home page: brand, back link, message button. */
+export function SiteHeader() {
   return (
-    <header className="nav">
-      <div className="wrap">
-        <Link className="nav-back" href="/#houses">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          All houses
+    <header className="hdr solo">
+      <Link className="brand7" href="/">
+        {siteConfig.businessName}
+      </Link>
+      <nav aria-label="Main">
+        <Link className="lnk back7" href="/#houses">
+          ← All houses
         </Link>
-        <Link className="nav-brand" href="/">
-          <Plaque small />
-          <span>{brandWord}</span>
-        </Link>
-      </div>
+        <MessageButton />
+      </nav>
     </header>
   );
 }
 
-export function Footer() {
+export function SiteFooter() {
   return (
-    <footer className="footer">
-      <div className="wrap">
-        <span className="brand">
-          <Plaque />
-          {brandWord}
-        </span>
-        {siteConfig.aboutLine}
-        <br />
-        <Link href="/login">Owner login</Link>
+    <footer className="foot7">
+      <div className="w fcols">
+        <div>
+          <p className="fl">{siteConfig.hero.title}</p>
+          <MessageButton />
+        </div>
+        <nav aria-label="Footer">
+          <h3>Visit</h3>
+          <Link className="lnk" href="/#houses">The houses</Link>
+          <Link className="lnk" href="/#visit">Book a viewing</Link>
+          <Link className="lnk" href="/#questions">Questions</Link>
+        </nav>
+        <div>
+          <h3>Where</h3>
+          <p>
+            Near {location.nearLandmark}
+            <br />
+            {location.city}, {location.province}
+          </p>
+          <p>{siteConfig.aboutLine}</p>
+        </div>
+      </div>
+      <div className="fword" aria-hidden="true">
+        5A <em>Rentals</em>
+      </div>
+      <div className="fbase">
+        <div className="w">
+          <span>Stand-in photos: {photos.credit}</span>
+          <Link className="lnk" href="/login">
+            Owner login
+          </Link>
+        </div>
       </div>
     </footer>
   );
 }
 
-export function StatusBadge({ status }: { status: HouseStatus }) {
-  const s = publicStatus(status);
-  return <span className={`badge badge--${s.tone}`}>{s.label}</span>;
+export function StatusTag({ status }: { status: HouseStatus }) {
+  return <span className={`stag ${status}`}>{publicStatus(status).label}</span>;
 }
 
 export const utilitiesLabel = { own: "Own meter", shared: "Shared utilities" } as const;

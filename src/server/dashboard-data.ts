@@ -86,7 +86,7 @@ export async function getOverview() {
   await syncCharges(day);
 
   const [houseRows, currentTenants, charges, bills, openRepairs, newInquiries] = await Promise.all([
-    db.select({ id: houses.id, name: houses.name, status: houses.status, coverUrl }).from(houses).orderBy(asc(houses.sortOrder), asc(houses.id)),
+    db.select({ id: houses.id, slug: houses.slug, name: houses.name, status: houses.status, coverUrl }).from(houses).orderBy(asc(houses.sortOrder), asc(houses.id)),
     db
       .select({ houseId: tenants.houseId, houseName: houses.name, tenantName: tenants.fullName, tenantPhone: tenants.phone, leaseEndDate: tenants.leaseEndDate })
       .from(tenants)

@@ -1,7 +1,6 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
-import { siteConfig } from "@/config/site";
 import { login, type LoginState } from "@/server/auth-actions";
 
 export function LoginForm() {
@@ -24,13 +23,9 @@ export function LoginForm() {
         <span>Password</span>
         <input name="password" type="password" autoComplete="current-password" required />
       </label>
-      <button className="stamp-btn" type="submit" disabled={pending}>
-        <span className="stamp">
-          <span className="stamp-in">
-            <small>{siteConfig.logoText}</small>
-            {pending ? "Opening…" : "Open the dashboard"}
-          </span>
-        </span>
+      <button className="gate-go" type="submit" disabled={pending}>
+        {pending ? "Opening…" : "Open the dashboard"}
+        <i aria-hidden="true">→</i>
       </button>
     </form>
   );

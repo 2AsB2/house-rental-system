@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Gallery } from "@/components/gallery";
+import { Arrow } from "@/components/home-client";
 import { InquiryForm } from "@/components/inquiry-form";
-import { BackNav, CheckIcon, Footer, StatusBadge, utilitiesLabel } from "@/components/site";
-import { messengerUrl, siteConfig } from "@/config/site";
+import { MessageButton, SiteFooter, SiteHeader, StatusTag, utilitiesLabel } from "@/components/site";
 import { formatMoney } from "@/lib/money";
 import { plural } from "@/lib/text";
 import { getPublicHouse, getPublicHouses } from "@/server/public-data";
+import "../../site.css";
 
 export async function generateStaticParams() {
   return (await getPublicHouses()).map((h) => ({ slug: h.slug }));
@@ -19,15 +20,15 @@ export async function generateMetadata({ params }: PageProps<"/houses/[slug]">):
 }
 
 export default function HousePage({ params }: PageProps<"/houses/[slug]">) {
-  // The nav renders instantly; the house (which depends on the URL) streams in behind Suspense.
+  // The header renders instantly; the house (which depends on the URL) streams in behind Suspense.
   return (
-    <>
-      <BackNav />
-      <Suspense fallback={<main className="wrap house-layout" aria-busy="true"><div className="gallery" /></main>}>
+    <div className="v7">
+      <SiteHeader />
+      <Suspense fallback={<main className="w hpage" aria-busy="true" />}>
         <House slug={params.then((p) => p.slug)} />
       </Suspense>
-      <Footer />
-    </>
+      <SiteFooter />
+    </div>
   );
 }
 
@@ -35,83 +36,71 @@ async function House({ slug }: { slug: Promise<string> }) {
   const house = await getPublicHouse(await slug);
   if (!house) notFound();
   const occupied = house.status === "occupied";
+  const word = (n: number, w: string) => plural(n, w).replace(/^\d+ /, "");
+  const facts = [
+    { b: house.bedrooms, s: word(house.bedrooms, "bedroom") },
+    { b: house.bathrooms, s: word(house.bathrooms, "bathroom") },
+    ...(house.floorAreaSqm ? [{ b: `${house.floorAreaSqm} m²`, s: "floor area" }] : []),
+    { b: utilitiesLabel[house.utilities].split(" ")[0], s: house.utilities === "own" ? "water + electric meter" : "water + electricity" },
+  ];
 
   return (
     <>
-      <main className="wrap house-layout">
+      <main className="w hpage">
         <div>
           <Gallery photos={house.photos}>
-            <StatusBadge status={house.status} />
+            <StatusTag status={house.status} />
           </Gallery>
-          <div className="detail">
-            <h1>{house.name}</h1>
-            <p className="loc">{house.type}</p>
-            <div className="price-big">
-              {formatMoney(house.monthlyRent)} <small>a month</small>
-            </div>
-            {house.terms && <p className="terms">{house.terms}</p>}
-            <div className="fact-grid">
-              <div>
-                <b>{house.bedrooms}</b>
-                <span>{plural(house.bedrooms, "bedroom").replace(/^\d+ /, "")}</span>
-              </div>
-              <div>
-                <b>{house.bathrooms}</b>
-                <span>{plural(house.bathrooms, "bathroom").replace(/^\d+ /, "")}</span>
-              </div>
-              {house.floorAreaSqm && (
-                <div>
-                  <b>{house.floorAreaSqm} m²</b>
-                  <span>floor area</span>
-                </div>
-              )}
-              <div>
-                <b>{utilitiesLabel[house.utilities].split(" ")[0]}</b>
-                <span>{house.utilities === "own" ? "water + electric meter" : "water + electricity"}</span>
-              </div>
-            </div>
+          <div className="hinfo">
+            <p className="kick">{house.type}</p>
+            <h1 className="t">
+              {house.name.replace(/ House$/, "")} <em>House</em>
+            </h1>
+            <p className="hprice">
+              <b>{formatMoney(house.monthlyRent)}</b> a month
+            </p>
+            {house.terms && <p className="hterms">{house.terms}</p>}
+            <ul className="hfacts">
+              {facts.map((f) => (
+                <li key={f.s}>
+                  <b>{f.b}</b>
+                  <span>{f.s}</span>
+                </li>
+              ))}
+            </ul>
             {house.features.length > 0 && (
               <>
-                <h2 className="h2">What you get</h2>
-                <ul className="checks">
+                <h2 className="hh">What you get</h2>
+                <ul className="hlist">
                   {house.features.map((f) => (
-                    <li key={f}>
-                      <CheckIcon />
-                      {f}
-                    </li>
+                    <li key={f}>{f}</li>
                   ))}
                 </ul>
               </>
             )}
-            {house.description && <p className="prose">{house.description}</p>}
+            {house.description && <p className="hprose">{house.description}</p>}
             {house.mapUrl && (
-              <p className="prose">
-                <a href={house.mapUrl} target="_blank" rel="noopener noreferrer">
+              <p className="hprose">
+                <a className="lnk gold7" href={house.mapUrl} target="_blank" rel="noopener noreferrer">
                   Open in Google Maps
                 </a>
               </p>
             )}
           </div>
         </div>
-        <aside className="house-aside">
-          <h2 id="book" className="h2">
-            {occupied ? "Occupied right now" : "Book a viewing"}
-          </h2>
-          {occupied && <p className="hint" style={{ marginBottom: 10 }}>Leave your number and we&apos;ll tell you when it frees up.</p>}
+        <aside className="haside" id="book">
+          <h2 className="hh">{occupied ? "Occupied right now" : <>Book a <em>viewing</em></>}</h2>
+          <p className="hterms">{occupied ? "Leave your number and we'll tell you when it frees up." : "Free, no deposit to look."}</p>
           <InquiryForm slug={house.slug} occupied={occupied} />
         </aside>
       </main>
-      <div className="sticky-bar">
-        <a className="btn btn-outline btn-block" href={messengerUrl()} target="_blank" rel="noopener noreferrer">
-          Message
-        </a>
-        <a className="stamp-btn" href="#book">
-          <span className="stamp">
-            <span className="stamp-in">
-              <small>{siteConfig.logoText}</small>
-              {occupied ? "Get notified" : "Book a viewing"}
-            </span>
-          </span>
+      <div className="bar7">
+        <MessageButton label="Message" tone="line" />
+        <a className="cta gold" href="#book">
+          {occupied ? "Get notified" : "Book a viewing"}
+          <i>
+            <Arrow />
+          </i>
         </a>
       </div>
     </>

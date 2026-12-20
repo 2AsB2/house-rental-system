@@ -9,7 +9,9 @@ Stack: Next.js 16.4 (cacheComponents), Drizzle + libSQL (local `data/rental.db`,
 
 ## Current state
 - LIVE on `main` since 2026-12-20 (commit 5111315): home page rebuilt from the approved mockup `docs/design/redesign-v7.html`, then tuned with Bluu (approved 2026-12-20): each section has its own look (photo+card viewing, text+photo mosaic room, lighter houses band, gold numbers band, jeep-route nearby list, paper FAQ, framed closing band with 3 viewing steps, footer with giant wordmark).
-- House map: parking between House 3 and 4, with the gate on the walkway in front of the parking.
+- House map: parking between House 3 and 4, with the gate on the walkway in front of the parking (public row and dashboard map both use `siteConfig.row`).
+- House pages (`/houses/[slug]`) use the same v7 dark style, shared header/footer in `src/components/site.tsx`.
+- Owner dashboard + login restyled to match (2026-12-20): paper, ink and gold tokens + Playfair headings in `src/app/globals.css` (see the "v7 match" block at the end). Big text and tap targets kept for older users. Dashboard house map is the real row drawn top to bottom, walkway beside it, gate at the parking.
 - Home page code: `src/app/(site)/page.tsx`, styles `src/app/(site)/site.css` (all scoped under `.v7`), client parts `src/components/home-client.tsx`.
 - House order on the row comes from `siteConfig.row` in `src/config/site.ts` (never from the private address field).
 - Viewing picker saves to the owner Inbox through `submitInquiry` (tested locally: date + morning/afternoon saved).

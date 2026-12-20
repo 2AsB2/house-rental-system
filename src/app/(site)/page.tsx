@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteFooter } from "@/components/site";
 import { Arrow, HouseRow, Questions, ViewingPicker, type RowHouse } from "@/components/home-client";
 import { messengerUrl, siteConfig, standInPhoto } from "@/config/site";
 import { formatMoney } from "@/lib/money";
@@ -223,40 +224,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className="foot7">
-        <div className="w fcols">
-          <div>
-            <p className="fl">{siteConfig.hero.title}</p>
-            {cta("Message us", messengerUrl(), "")}
-          </div>
-          <nav aria-label="Footer">
-            <h3>Visit</h3>
-            <a className="lnk" href="#houses">The houses</a>
-            <a className="lnk" href="#visit">Book a viewing</a>
-            <a className="lnk" href="#questions">Questions</a>
-          </nav>
-          <div>
-            <h3>Where</h3>
-            <p>
-              Near {location.nearLandmark}
-              <br />
-              {location.city}, {location.province}
-            </p>
-            <p>{siteConfig.aboutLine}</p>
-          </div>
-        </div>
-        <div className="fword" aria-hidden="true">
-          5A <em>Rentals</em>
-        </div>
-        <div className="fbase">
-          <div className="w">
-            <span>Stand-in photos: {photos.credit}</span>
-            <Link className="lnk" href="/login">
-              Owner login
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <div className="bar7">
         <a className="cta line" href={messengerUrl()} target="_blank" rel="noopener noreferrer">

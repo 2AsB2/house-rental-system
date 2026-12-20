@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { describeReminder } from "@/components/dash";
 import { formatPeriod, formatShortDate } from "@/lib/dates";
+import { siteConfig } from "@/config/site";
 import { formatMoney } from "@/lib/money";
+import { layoutRow } from "@/lib/row";
 import { phoneHref } from "@/lib/text";
 import type { Reminder } from "@/lib/reminders";
 import { confirmClaim, rejectClaim } from "@/server/dashboard-actions";
@@ -38,6 +40,8 @@ function primaryLabel(r: Reminder): string {
 
 async function Overview() {
   const { today, reminders, tiles, toCollect, collected, phoneByHouse, claims } = await getOverview();
+  const slots = layoutRow(tiles, siteConfig.row);
+  const parkAt = slots.findIndex((s) => s.kind === "parking");
   const monthName = formatPeriod(today.slice(0, 7)).split(" ")[0];
   const dueSoFar = collected + toCollect;
   const pct = dueSoFar === 0 ? 100 : Math.round((collected / dueSoFar) * 100);
@@ -133,12 +137,23 @@ async function Overview() {
           </h2>
           <div className="compound">
             <div className="compound-lots">
-              {tiles.map((h) => (
-                <Lot key={h.id} h={h} />
-              ))}
-            </div>
-            <div className="compound-gate">
-              <span>Gate</span>
+              {slots.map((slot, i) =>
+                slot.kind === "parking" ? (
+                  <div key="parking" className="lot-park" style={{ gridRow: i + 1 }}>
+                    Motorcycle parking
+                  </div>
+                ) : (
+                  <Lot key={slot.house.id} h={slot.house} no={slot.no} row={i + 1} />
+                ),
+              )}
+              <div className="compound-walk" style={{ gridRow: `1 / span ${slots.length}` }}>
+                Walkway
+              </div>
+              {parkAt >= 0 && (
+                <div className="compound-gate" style={{ gridRow: parkAt + 1 }}>
+                  Gate
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -147,10 +162,12 @@ async function Overview() {
   );
 }
 
-function Lot({ h }: { h: Tile }) {
+function Lot({ h, no, row }: { h: Tile; no: number; row: number }) {
   return (
-    <Link className={`lot lot--${h.status}`} href={`/dashboard/houses/${h.id}`}>
-      <span className="lot-name">{h.name.replace(/ House$/, "")}</span>
+    <Link className={`lot lot--${h.status}`} href={`/dashboard/houses/${h.id}`} style={{ gridRow: row }}>
+      <span className="lot-name">
+        <i>{no}</i> {h.name.replace(/ House$/, "")}
+      </span>
       <LotLine h={h} />
     </Link>
   );
