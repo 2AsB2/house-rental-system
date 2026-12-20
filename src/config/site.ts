@@ -15,11 +15,28 @@ export const siteConfig = {
   /** One line under the headline on the home page. */
   tagline: "Clean, well-kept houses for rent, managed directly by our family.",
 
-  /** Home page hero. (Placeholder photo until the family's real photos arrive.) */
+  /** Home page hero. */
   hero: {
-    title: "Small family houses for rent",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/1439Palumlum%2C_Alfonso%2C_Cavite_20.jpg/960px-1439Palumlum%2C_Alfonso%2C_Cavite_20.jpg",
+    title: "Six small houses in a quiet eskinita near Dasmariñas West NHS.",
+  },
+
+  /**
+   * The row as it stands on the ground, left to right (house slugs). "parking" marks the
+   * motorcycle parking between two houses. Houses not listed here show at the end.
+   */
+  row: ["acacia", "narra", "molave", "parking", "banaba", "kamagong", "yakal"],
+
+  /**
+   * Stand-in photos (Unsplash, free licence) until the family's real photos arrive.
+   * A house with its own photo in the dashboard always uses that instead.
+   */
+  photos: {
+    hero: "1783334538188-4f4aed783057",
+    visit: "1795539320957-04b992e46c9d",
+    room: "1633110187937-6e3b2f36dfca",
+    roomThumbs: ["1606796913825-2b02883605e9", "1634672050277-16639332c727", "1713832139677-a03a41b602e3"],
+    close: "1638531540340-9c3d9f3c3077",
+    credit: "Patrick Petit, The Namkhan, Polina Kuzovkova, laura adai and others on Unsplash",
   },
 
   location: {
@@ -33,18 +50,19 @@ export const siteConfig = {
     /** Places one jeep ride away (the "One jeep ride away" signboards). */
     oneRideTo: [
       { name: "WalterMart", note: "Mall and groceries" },
-      { name: "Bayan", note: "Town proper and public market" },
-      { name: "EAC", note: "Emilio Aguinaldo College" },
-      { name: "Hospital", note: "Medical care" },
+      { name: "Public market", note: "Bayan, the town proper" },
+      { name: "Emilio Aguinaldo College", note: "EAC" },
     ],
   },
 
   /** "Questions" on the home page. */
   faq: [
-    { q: "How much to move in?", a: "1 month advance + 1 month deposit." },
-    { q: "Water and electricity?", a: 'Not included. Each house shows "Own meter" or "Shared".' },
-    { q: "Parking?", a: "Motorcycles only." },
-    { q: "House rules", a: "Quiet hours 10 PM to 6 AM. Rent on or before the due date." },
+    { t: "Moving in", q: "How much do I pay to move in?", a: "One month advance and one month deposit." },
+    { t: "Moving in", q: "Can I see the house first?", a: "Yes, and it is free. Pick a viewing day above and we confirm on Messenger." },
+    { t: "Bills", q: "Are water and electricity included?", a: 'No. Each house shows "Own meter" (you pay only what you use) or "Shared".' },
+    { t: "Bills", q: "How do I pay rent?", a: "GCash or cash." },
+    { t: "House rules", q: "Is there parking?", a: "Yes, for motorcycles only, between House 3 and House 4, right by the gate." },
+    { t: "House rules", q: "What are the house rules?", a: "Quiet hours are 10 PM to 6 AM. Rent is paid on or before the due date." },
   ],
 
   contact: {
@@ -75,4 +93,9 @@ export type SiteConfig = typeof siteConfig;
 
 export function messengerUrl(): string {
   return `https://m.me/${siteConfig.contact.messengerUsername}`;
+}
+
+/** Unsplash image URL for a stand-in photo id at a given width. */
+export function standInPhoto(id: string, width: number): string {
+  return `https://images.unsplash.com/photo-${id}?w=${width}&q=70&auto=format&fit=crop`;
 }

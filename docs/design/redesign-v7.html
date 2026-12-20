@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5A Rentals redesign v7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12110F; --panel:#1C1A17; --cream:#F1E9DA; --paper:#EFE8DA; --gold:#D9A85E; --ink:#1A1714;
+    --mute:#A9A093; --ink2:#5A5249; --dline:rgba(241,233,218,.16); --line:rgba(26,23,20,.14);
+    --serif:"Playfair Display",Georgia,serif; --body:"Barlow",system-ui,sans-serif;
+    --r:18px; --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth} [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--cream);font:400 17px/1.55 var(--body)}
+  body *{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1!important}
+  a{color:inherit} button{font:inherit;color:inherit;cursor:pointer} img{display:block;max-width:100%}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .wrap{width:min(1280px,100%);margin:0 auto;padding:0 24px}
+  section{padding:110px 0}
+  h2{margin:0;font:500 clamp(40px,5.4vw,76px)/1 var(--serif);letter-spacing:-.02em}
+  em{font-style:italic;font-weight:400;color:var(--gold)}
+  .lead{margin:18px 0 0;color:var(--mute);max-width:40ch;font-weight:300;font-size:19px}
+
+  .btn{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 8px 0 24px;border-radius:999px;border:0;background:var(--cream);color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .18s var(--ease),background-color .2s}
+  .btn i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--cream);transition:transform .25s var(--ease)}
+  .btn:hover{transform:translateY(-2px);background:#fff} .btn:hover i{transform:rotate(-45deg)} .btn:active{transform:translateY(1px)}
+  .btn.gold{background:var(--gold)}
+  .btn.line{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px var(--dline)} .btn.line i{background:var(--cream);color:var(--ink)}
+  .link{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s var(--ease)}
+  .link:hover{background-size:100% 1px}
+  .glass{background:rgba(18,17,15,.42);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(241,233,218,.18)}
+
+  /* HERO: framed photo, giant wordmark, two featured cards */
+  .hero{position:relative;min-height:100svh;padding:14px;display:flex}
+  .frame{position:relative;flex:1;border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+  .frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:settle 2.4s var(--ease) forwards}
+  @keyframes settle{to{transform:scale(1)}}
+  .frame::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,17,15,.55),rgba(18,17,15,.05) 38%,rgba(18,17,15,.3) 55%,rgba(18,17,15,.9))}
+  .frame::after{content:"";position:absolute;inset:18px;z-index:1;border:1px solid rgba(241,233,218,.28);border-radius:16px;pointer-events:none}
+  .hdr{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 44px 0}
+  .brand{font:500 22px/1 var(--serif);text-decoration:none}
+  .hdr nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+  .hdr nav .link{display:none} @media(min-width:900px){.hdr nav .link{display:inline}}
+  .hdr .btn{min-height:46px;font-size:15px;padding-left:18px} .hdr .btn i{width:32px;height:32px}
+  .word{position:relative;z-index:2;margin:10px 0 0;padding:0 36px;font:500 clamp(70px,15.5vw,250px)/.86 var(--serif);letter-spacing:-.045em;text-align:center;white-space:nowrap;animation:up 1s var(--ease) both}
+  .word em{color:var(--cream)}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}}
+  .hero-b{position:relative;z-index:2;margin-top:auto;display:grid;gap:26px;align-items:end;padding:0 44px 44px}
+  @media(min-width:1000px){.hero-b{grid-template-columns:1fr auto}}
+  .hero-b p{margin:0 0 22px;font:300 clamp(19px,1.7vw,24px)/1.35 var(--body);max-width:26ch}
+  .feat{display:flex;gap:12px}
+  .fcard{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;width:300px;padding:10px 18px 10px 10px;border-radius:var(--r);text-decoration:none;transition:transform .25s var(--ease)}
+  .fcard:hover{transform:translateY(-4px)}
+  .fcard img{width:92px;height:92px;border-radius:12px;object-fit:cover;transition:transform .6s var(--ease)}
+  .fcard:hover img{transform:scale(1.04)}
+  .fcard small{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+  .fcard small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .fcard.soon small::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--gold)}
+  .fcard b{display:block;margin:2px 0;font:500 26px/1.05 var(--serif)}
+  .fcard span{font-size:15px}
+  @media(max-width:999px){.feat{flex-wrap:wrap}.fcard{width:min(300px,100%)}}
+  @media(max-width:699px){.hdr{padding:26px 28px 0}.hero-b{padding:0 28px 34px}.word{padding:0 20px;margin-top:40px}.feat .soon{display:none}}
+
+  /* VIEWING */
+  .visit .wrap{display:grid;align-items:center}
+  @media(min-width:980px){.visit .wrap{grid-template-columns:1.1fr 1fr}}
+  .vphoto{position:relative;min-height:440px;border-radius:var(--r);overflow:hidden}
+  @media(min-width:980px){.vphoto{min-height:640px}}
+  .vphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+  .vphoto:hover img{transform:scale(1.03)}
+  .vphoto .tag{position:absolute;left:20px;top:20px;z-index:1;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:500}
+  .vcard{position:relative;z-index:2;margin:-70px 14px 0;padding:40px clamp(22px,3vw,46px);border-radius:var(--r);background:var(--panel);box-shadow:0 50px 80px -40px rgba(0,0,0,.9),inset 0 0 0 1px var(--dline)}
+  @media(min-width:980px){.vcard{margin:0 0 0 -110px}}
+  .vcard h2{font-size:clamp(36px,3.8vw,54px)}
+  .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:30px 0 12px}
+  .day{padding:16px 8px 14px;border:0;border-radius:14px;background:rgba(241,233,218,.05);box-shadow:inset 0 0 0 1px var(--dline);text-align:center;transition:transform .18s var(--ease),background-color .18s}
+  .day:hover{transform:translateY(-3px);background:rgba(241,233,218,.1)}
+  .day small{display:block;font-size:14px;color:var(--mute)}
+  .day b{display:block;margin:2px 0;font:500 58px/1 var(--serif)}
+  .day[aria-pressed="true"]{background:var(--gold);color:var(--ink);box-shadow:none} .day[aria-pressed="true"] small{color:var(--ink)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--dline)}
+  .seg button{min-height:46px;border:0;border-radius:999px;background:none;font-weight:500;transition:background-color .18s}
+  .seg button[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+  .vgo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding-top:24px;border-top:1px solid var(--dline)}
+  .vgo p{margin:0;font:500 24px/1.15 var(--serif)} .vgo p span{display:block;font:400 14px var(--body);color:var(--mute)}
+
+  /* INSIDE: big room photo with frosted fact cards */
+  .inside .room{position:relative;min-height:640px;border-radius:var(--r);overflow:hidden;display:grid;padding:clamp(24px,4vw,48px);gap:28px}
+  @media(min-width:980px){.inside .room{grid-template-columns:1fr 330px;align-items:stretch}}
+  .room{isolation:isolate}.room>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+  .room::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,17,15,.8),rgba(18,17,15,.35) 55%,rgba(18,17,15,.15)),linear-gradient(180deg,rgba(18,17,15,.45),transparent 40%)}
+  .room .glass{background:rgba(18,17,15,.66)}
+  .room>*{position:relative}
+  .room h2{align-self:start}
+  .facts{display:grid;gap:10px;align-content:end;margin:0;padding:0;list-style:none}
+  .facts li{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:center;padding:8px;border-radius:14px;transition:transform .2s var(--ease)}
+  .facts li:hover{transform:translateX(-4px)}
+  .facts img{width:78px;height:62px;border-radius:10px;object-fit:cover}
+  .facts b{display:block;font:500 21px/1.1 var(--serif)} .facts span{font-size:14px;color:var(--mute)}
+
+  /* HOUSES: elevation + tiles */
+  .head{display:grid;gap:20px;margin-bottom:50px}
+  @media(min-width:900px){.head{grid-template-columns:1fr 1fr;align-items:end}.head .lead{justify-self:end}}
+  .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 64px repeat(3,minmax(0,1fr));gap:12px}
+  .elev{grid-row:1;width:100%;height:auto;color:rgba(241,233,218,.4);transition:color .2s}
+  .elev .win{fill:transparent;transition:fill .3s}
+  .elev.free{color:var(--gold)} .elev.free .win{fill:var(--gold)} .elev.taken .win{fill:rgba(217,168,94,.35)} .elev.on{color:#fff}
+  .pk{grid-row:1 / span 2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding-bottom:18px;border-left:1px dashed var(--dline);border-right:1px dashed var(--dline);color:var(--mute);font-size:14px;writing-mode:vertical-rl;transform:rotate(180deg)}
+  .pk svg{transform:rotate(90deg);width:30px;height:30px;color:var(--gold)}
+  .tile{grid-row:2;position:relative;display:block;aspect-ratio:3/4.4;border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .25s var(--ease)}
+  .tile:hover{transform:translateY(-4px)}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+  .tile:hover img{transform:scale(1.05)}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,15,0) 40%,rgba(18,17,15,.95))}
+  .tile.taken img{filter:grayscale(.35) brightness(.85)}
+  .tile .tag{position:absolute;left:10px;top:10px;z-index:1;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600}
+  .tile .tag.free{background:var(--gold);color:var(--ink)} .tile .tag.soon{background:var(--cream);color:var(--ink)}
+  .tile .no{position:absolute;right:12px;top:4px;z-index:1;font:italic 400 44px/1 var(--serif);color:rgba(241,233,218,.85)}
+  .tile .in{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
+  .tile h3{margin:0;font:500 25px/1 var(--serif)}
+  .tile .pr{display:block;margin-top:4px;color:var(--gold);font-weight:600;font-size:15px}
+  .tile .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+  .tile .more>span{overflow:hidden;color:var(--mute);font-size:14px}
+  .tile:hover .more,.tile.on .more{grid-template-rows:1fr}
+  .tile.on{box-shadow:0 0 0 2px var(--gold)}
+  .walkway{display:flex;justify-content:space-between;margin-top:14px;padding:12px 18px;border-radius:12px;background:repeating-linear-gradient(90deg,rgba(241,233,218,.07) 0 44px,rgba(241,233,218,.02) 44px 46px);color:var(--mute);font-size:14px}
+  .pkm{display:none;grid-column:1/-1;align-items:center;gap:10px;padding:14px 18px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--dline);color:var(--mute)}
+  .pkm svg{width:26px;height:26px;color:var(--gold)}
+  @media(max-width:599px){.row{grid-template-columns:1fr!important}.tile{aspect-ratio:16/10}}
+  @media(max-width:819px){.hero-b{padding-bottom:96px}}
+  @media(max-width:899px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}.elev,.pk{display:none}.tile{grid-row:auto}.row>[style]{grid-column:auto!important}.tile .more{grid-template-rows:1fr}.pkm{display:flex}}
+
+  /* STATS STRIP */
+  .strip{padding:0}
+  .strip ul{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid var(--dline);border-bottom:1px solid var(--dline)}
+  @media(min-width:800px){.strip ul{grid-template-columns:repeat(4,1fr)}}
+  .strip li{display:flex;align-items:baseline;gap:14px;padding:30px 24px;border-bottom:1px solid var(--dline)}
+  @media(min-width:800px){.strip li{border-bottom:0;border-right:1px solid var(--dline)}.strip li:last-child{border-right:0}}
+  .strip b{font:italic 400 clamp(40px,4vw,56px)/1 var(--serif);color:var(--gold)} .strip span{color:var(--mute);font-size:15px;max-width:14ch}
+
+  /* NEARBY: type list */
+  .near ol{margin:50px 0 0;padding:0;list-style:none;border-top:1px solid var(--dline)}
+  .near li{display:grid;grid-template-columns:60px 1fr auto;align-items:baseline;gap:16px;padding:26px 0;border-bottom:1px solid var(--dline);transition:padding .25s var(--ease)}
+  .near li:hover{padding-left:12px}
+  .near li i{font:italic 400 20px var(--serif);color:var(--mute)}
+  .near li b{font:500 clamp(26px,3.2vw,44px)/1.05 var(--serif)}
+  .near li span{color:var(--gold);font-size:15px;text-align:right}
+
+  /* FAQ (light) */
+  .faq{background:var(--paper);color:var(--ink)}
+  .faq em{color:#7A5216}
+  .faq-grid{display:grid;gap:28px;margin-top:40px}
+  @media(min-width:980px){.faq-grid{grid-template-columns:1fr 1fr;align-items:start}}
+  .search{width:100%;min-height:54px;padding:0 20px;border-radius:999px;border:1px solid #9A9184;background:#fff;font:17px var(--body);margin-bottom:14px}
+  .topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .topic{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:none;font-weight:500;transition:transform .15s var(--ease)}
+  .topic:hover{transform:translateY(-2px)} .topic[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .q{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:18px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:500 23px/1.2 var(--serif);transition:padding .2s var(--ease)}
+  .q:hover{padding-left:8px} .q[aria-expanded="true"]{font-style:italic;color:#7A5216}
+  .answer{position:sticky;top:24px;padding:38px;border-radius:var(--r);background:var(--ink);color:var(--cream)}
+  .answer p{margin:0 0 26px;font:400 30px/1.25 var(--serif)}
+
+  /* CLOSE */
+  .close{position:relative;min-height:86svh;display:flex;align-items:flex-end;overflow:hidden}
+  .close>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .close::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,17,15,.1) 30%,rgba(18,17,15,.92))}
+  .close .wrap{position:relative;z-index:2}
+  .close h2{font-size:clamp(48px,7vw,104px);max-width:12ch;margin-bottom:30px}
+
+  .foot{padding:40px 0 120px;color:var(--mute);font-size:14px}
+  @media(min-width:820px){.foot{padding-bottom:40px}}
+  .foot .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center}
+  .foot .brand{color:var(--cream)}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -1px 0 var(--dline)}
+  .bar .btn{flex:1;justify-content:space-between;min-height:50px} .bar .btn.line{flex:.7}
+  @media(min-width:820px){.bar{display:none}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<!-- Photos: Unsplash stand-ins (free licence) until the family sends real photos of the 6 houses. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<section class="hero"><div class="frame">
+  <img data-u="1783334538188-4f4aed783057" data-w="2000" alt="">
+  <header class="hdr">
+    <a class="brand" href="#">5A Rentals</a>
+    <nav><a class="link" href="#houses">Houses</a><a class="link" href="#faq">Questions</a><a class="btn" href="#">Message us<i><svg width="16" height="16"><use href="#arrow"/></svg></i></a></nav>
+  </header>
+  <h1 class="word">5A <em>Rentals</em></h1>
+  <div class="hero-b">
+    <div>
+      <p>Six small houses in a quiet eskinita near Dasmariñas West NHS.</p>
+      <a class="btn gold" href="#visit">Book a free viewing<i><svg width="18" height="18"><use href="#arrow"/></svg></i></a>
+    </div>
+    <div class="feat">
+      <a class="fcard glass" href="#houses"><img data-u="1727079582315-85ef5b5a4588" data-w="300" alt=""><div><small>For rent now</small><b>Kamagong</b><span>₱3,000 a month</span></div></a>
+      <a class="fcard glass soon" href="#houses"><img data-u="1560449752-3fd4bdbe7df0" data-w="300" alt=""><div><small>Ready soon</small><b>Yakal</b><span>2 bedrooms</span></div></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+  <div class="vphoto"><img data-u="1795539320957-04b992e46c9d" data-w="1400" alt=""><span class="tag glass">Free, no deposit to look</span></div>
+  <div class="vcard">
+    <h2>See the house <em>first</em></h2>
+    <p class="lead">Pick a day and a time. We confirm on Messenger.</p>
+    <div class="days" data-days></div>
+    <div class="seg" data-seg><button aria-pressed="true">Morning</button><button aria-pressed="false">Afternoon</button></div>
+    <div class="vgo"><p data-pickd>Pick a day<span>then send it to us</span></p><a class="btn gold" href="#">Send on Messenger<i><svg width="18" height="18"><use href="#arrow"/></svg></i></a></div>
+  </div>
+</div></section>
+
+<section class="inside"><div class="wrap">
+  <div class="room">
+    <img data-u="1633110187937-6e3b2f36dfca" data-w="1800" alt="">
+    <h2>Room to <em>live</em> in</h2>
+    <ul class="facts">
+      <li class="glass"><img data-u="1606796913825-2b02883605e9" data-w="200" alt=""><div><b>1 or 2 bedrooms</b><span>Five 1-bedroom, one 2-bedroom</span></div></li>
+      <li class="glass"><img data-u="1634672050277-16639332c727" data-w="200" alt=""><div><b>Own meter</b><span>Pay only the power you use</span></div></li>
+      <li class="glass"><img data-u="1713832139677-a03a41b602e3" data-w="200" alt=""><div><b>From ₱2,500</b><span>A month, GCash or cash</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="houses" id="houses"><div class="wrap">
+  <div class="head">
+    <h2>Six houses, <em>one</em> walkway</h2>
+    <p class="lead">Side by side, with motorcycle parking in the middle. Tap a house.</p>
+  </div>
+  <div class="row" data-row></div>
+  <div class="walkway" aria-hidden="true"><span>Walkway</span><span>Wall</span></div>
+</div></section>
+
+<section class="strip"><ul>
+  <li><b>6</b><span>houses in one row</span></li>
+  <li><b>₱2,500</b><span>lowest monthly rent</span></li>
+  <li><b>1</b><span>family runs it, close by</span></li>
+  <li><b>0</b><span>fee to view a house</span></li>
+</ul></section>
+
+<section class="near"><div class="wrap">
+  <h2>Close to <em>school</em>, one ride to the rest</h2>
+  <ol>
+    <li><i>01</i><b>Dasmariñas West NHS</b><span>Walking distance</span></li>
+    <li><i>02</i><b>WalterMart</b><span>One jeep ride</span></li>
+    <li><i>03</i><b>Public market</b><span>One jeep ride</span></li>
+    <li><i>04</i><b>Emilio Aguinaldo College</b><span>One jeep ride</span></li>
+  </ol>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <h2>Questions, <em>answered</em></h2>
+  <div class="faq-grid">
+    <div><input class="search" placeholder="Search, e.g. deposit" data-search aria-label="Search questions"><div class="topics" data-topics></div><div data-qs></div></div>
+    <div class="answer" data-answer aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="close">
+  <img data-u="1638531540340-9c3d9f3c3077" data-w="2000" alt="">
+  <div class="wrap">
+    <h2>Your next home is <em>one viewing</em> away</h2>
+    <a class="btn gold" href="#visit">Book a free viewing<i><svg width="18" height="18"><use href="#arrow"/></svg></i></a>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="#">5A Rentals</a>
+  <span>Run by the Bañas family · Dasmariñas City, Cavite</span>
+  <span>Stand-in photos: Unsplash (Patrick Petit, The Namkhan, Polina Kuzovkova, laura adai and others)</span>
+</div></footer>
+
+<div class="bar"><a class="btn line" href="#">Message<i><svg width="16" height="16"><use href="#arrow"/></svg></i></a><a class="btn gold" href="#visit">Book a viewing<i><svg width="16" height="16"><use href="#arrow"/></svg></i></a></div>
+
+<script>
+const U=(id,w)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+document.querySelectorAll("img[data-u]").forEach(i=>i.src=U(i.dataset.u,i.dataset.w));
+const houses=[
+ {no:1,n:"Acacia",s:"taken",p:"₱2,500",bed:"1 bedroom",u:"Own meter",img:"1719786535999-3be7f981b3b2"},
+ {no:2,n:"Narra",s:"taken",p:"₱2,500",bed:"1 bedroom",u:"Shared bills",img:"1700997177521-3217ddad98fc"},
+ {no:3,n:"Molave",s:"taken",p:"₱2,800",bed:"1 bedroom",u:"Own meter",img:"1562562219-36c6c852e322"},
+ {no:4,n:"Banaba",s:"taken",p:"₱2,500",bed:"1 bedroom",u:"Shared bills",img:"1519161046090-efaa7e4d55bd"},
+ {no:5,n:"Kamagong",s:"free",p:"₱3,000",bed:"1 bedroom",u:"Own meter",img:"1727079582315-85ef5b5a4588"},
+ {no:6,n:"Yakal",s:"soon",p:"₱3,000",bed:"2 bedrooms",u:"Shared bills",img:"1560449752-3fd4bdbe7df0"}];
+const label={free:"For rent",soon:"Ready soon",taken:"Occupied"};
+
+// Viewing: next 3 real dates + morning/afternoon
+const days=document.querySelector("[data-days]"),seg=document.querySelector("[data-seg]"),pickd=document.querySelector("[data-pickd]");
+const ds=[1,2,3].map(i=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+days.innerHTML=ds.map((d,i)=>`<button class="day" data-i="${i}" aria-pressed="false"><small>${d.toLocaleDateString("en-PH",{weekday:"short"})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-PH",{month:"short"})}</small></button>`).join("");
+let di=-1,part="Morning";const upd=()=>{if(di<0)return;pickd.innerHTML=`${ds[di].toLocaleDateString("en-PH",{weekday:"long",month:"long",day:"numeric"})}<span>${part}, about 1 hour</span>`};
+days.onclick=e=>{const b=e.target.closest(".day");if(!b)return;di=+b.dataset.i;days.querySelectorAll(".day").forEach(x=>x.setAttribute("aria-pressed",x===b));upd()};
+seg.onclick=e=>{const b=e.target.closest("button");if(!b)return;part=b.textContent;seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));upd()};
+
+// Row: elevation over tiles, parking between 3 and 4
+const row=document.querySelector("[data-row]");
+const elev=h=>`<svg class="elev ${h.s}" data-e="${h.no}" viewBox="0 0 120 92" aria-hidden="true"><path d="M6 40 60 6l54 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 34v56h88V34" fill="none" stroke="currentColor" stroke-width="2"/><rect x="50" y="56" width="20" height="34" fill="none" stroke="currentColor" stroke-width="2"/><rect class="win" x="24" y="50" width="18" height="16" stroke="currentColor" stroke-width="2"/><rect class="win" x="78" y="50" width="18" height="16" stroke="currentColor" stroke-width="2"/><text x="60" y="38" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="20" fill="currentColor">${h.no}</text></svg>`;
+const tile=h=>`<a class="tile ${h.s}" href="#" data-t="${h.no}"><img src="${U(h.img,600)}" alt="${h.n} House" loading="lazy">${h.s==="taken"?"":`<span class="tag ${h.s}">${label[h.s]}</span>`}<span class="no">${h.no}</span><span class="in"><h3>${h.n}</h3><span class="pr">${h.s==="taken"?"Occupied":h.p+" a month"}</span><span class="more"><span>${h.bed} · ${h.u}</span></span></span></a>`;
+const moto='<svg viewBox="0 0 32 32"><circle cx="8" cy="22" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="22" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 22l6-9h6l4 9M14 13l-2-4H8m12 4 3-5h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const col=k=>k<3?k+1:k+2;
+const tiles=houses.map((h,k)=>tile(h).replace("<a ",`<a style="grid-column:${col(k)}" `));
+row.innerHTML=houses.map((h,k)=>elev(h).replace("<svg ",`<svg style="grid-column:${col(k)}" `)).join("")
+ +`<div class="pk" style="grid-column:4">${moto}Motorcycle parking</div>`
+ +tiles.slice(0,3).join("")+`<div class="pkm">${moto}Motorcycle parking</div>`+tiles.slice(3).join("");
+const light=no=>{row.querySelectorAll("[data-e]").forEach(x=>x.classList.toggle("on",+x.dataset.e===no));row.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",+x.dataset.t===no))};
+row.addEventListener("pointerover",e=>{const t=e.target.closest("[data-t],[data-e]");if(t)light(+(t.dataset.t||t.dataset.e))});
+row.addEventListener("pointerleave",()=>light(0));
+
+// FAQ
+const faq=[
+ {t:"Moving in",q:"How much do I pay to move in?",a:"One month advance and one month deposit."},
+ {t:"Moving in",q:"Can I see the house first?",a:"Yes, and it is free. Pick a viewing time above and we confirm on Messenger."},
+ {t:"Bills",q:"Are water and electricity included?",a:"No. With your own meter you pay only what you use."},
+ {t:"Bills",q:"How do I pay rent?",a:"GCash or cash. Before the due date you get a Messenger reminder with our GCash QR."},
+ {t:"House rules",q:"Is there parking?",a:"Yes, for motorcycles, between House 3 and House 4."},
+ {t:"House rules",q:"What are the house rules?",a:"Quiet hours are 10 PM to 6 AM. Rent is paid on or before the due date."}];
+const qs=document.querySelector("[data-qs]"),topics=document.querySelector("[data-topics]"),search=document.querySelector("[data-search]"),answer=document.querySelector("[data-answer]");
+let topic="All",open=0;const names=["All",...new Set(faq.map(f=>f.t))];
+const render=()=>{const term=search.value.toLowerCase();
+  topics.innerHTML=names.map(n=>`<button class="topic" aria-pressed="${n===topic}">${n}</button>`).join("");
+  const list=faq.map((f,i)=>({...f,i})).filter(f=>(topic==="All"||f.t===topic)&&(f.q+f.a).toLowerCase().includes(term));
+  qs.innerHTML=list.length?list.map(f=>`<button class="q" data-i="${f.i}" aria-expanded="${f.i===open}">${f.q}<svg width="20" height="20"><use href="#arrow"/></svg></button>`).join(""):"<p>No match. Message us and the family answers.</p>";
+  answer.innerHTML=`<p>${faq[open].a}</p><a class="btn gold" href="#visit">Book a free viewing<i><svg width="18" height="18"><use href="#arrow"/></svg></i></a>`};
+topics.onclick=e=>{const b=e.target.closest(".topic");if(b){topic=b.textContent;render()}};
+qs.onclick=e=>{const b=e.target.closest(".q");if(b){open=+b.dataset.i;render()}};
+search.oninput=render;render();
+</script>
+</body>
+</html>

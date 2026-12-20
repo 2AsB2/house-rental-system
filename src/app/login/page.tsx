@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LoginForm } from "@/components/login-form";
-import { siteConfig } from "@/config/site";
+import { siteConfig, standInPhoto } from "@/config/site";
 import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Owner login", robots: { index: false } };
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Owner login", robots: { index: false
 /** Owner login, styled as the compound's own signboard (same photo, plaque and stamp as the website). */
 export default function LoginPage() {
   return (
-    <main className="gate" style={{ backgroundImage: `url("${siteConfig.hero.image}")` }}>
+    <main className="gate" style={{ backgroundImage: `url("${standInPhoto(siteConfig.photos.hero, 1600)}")` }}>
       <div className="gate-sign">
         <span className="gate-tag">Owners only</span>
         <div className="gate-brand">
