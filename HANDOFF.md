@@ -17,6 +17,7 @@ Stack: Next.js 16.4 (cacheComponents), Drizzle + libSQL (local `data/rental.db`,
 - Viewing picker saves to the owner Inbox through `submitInquiry` (tested locally: date + morning/afternoon saved).
 - Photos on the home page are Unsplash stand-ins (`siteConfig.photos`), credited in the footer. House tiles use each house's first photo from the dashboard.
 - Tests: 48 passing (`npm test`).
+- 2026-12-22 (live): dashboard page titles are sticky; Overview (1100px and wider) and Repairs (900px and wider) are exactly one screen and scroll inside; login card is wider with more space.
 
 ## Open / next
 1. Real photos of the 6 houses and real contact details (phone, Facebook page, Messenger username) from the family. See `docs/real-info-needed.md`. Then swap the Unsplash stand-ins in `siteConfig.photos` and upload house photos in the dashboard.

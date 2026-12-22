@@ -68,7 +68,7 @@ async function Overview() {
       </section>
 
       <div className="ov-grid">
-        <div>
+        <div className="ov-todo">
           {claims.map((c) => (
             <ClaimCard key={c.id} c={c} />
           ))}
@@ -131,7 +131,7 @@ async function Overview() {
           )}
         </div>
 
-        <section aria-labelledby="compound-title">
+        <section className="ov-map" aria-labelledby="compound-title">
           <h2 id="compound-title" className="sec-title">
             Houses
           </h2>

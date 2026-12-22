@@ -52,11 +52,11 @@ async function House({ id }: { id: Promise<number> }) {
 
   return (
     <>
+      <h1>{house.name}</h1>
       <header className={`house-head house-head--${house.status}`}>
         {photos[0] ? <img src={photos[0].url} alt="" /> : <span className="house-head-noimg" />}
         <div className="house-head-body">
           <StatusChip status={house.status} />
-          <h1>{house.name}</h1>
           <p className="house-head-facts">
             <b>{formatMoney(house.monthlyRent)}</b>/month · {tenant ? tenant.fullName : "No tenant"}
           </p>
